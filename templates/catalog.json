@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "footer": "Posted with a Taskmarket starter — need the same work done? Post your own task",
+  "templates": [
+    {
+      "id": "research",
+      "label": "Research brief — one page, every claim sourced",
+      "reward": 3,
+      "duration": 48,
+      "mode": "bounty",
+      "tags": ["src-starter", "research"],
+      "questions": [
+        { "key": "subject", "ask": "What should the research cover? (name the subject and its boundary)" },
+        { "key": "decide", "ask": "What decision will you make with the answer?" },
+        { "key": "format", "ask": "What shape should the answer take? (length, sections, format)" }
+      ],
+      "done": "One page in the stated format, every factual claim carrying a source link, no more than the stated length.",
+      "brief": [
+        "## What to produce",
+        "Research on: {subject}",
+        "",
+        "## Why",
+        "The answer will be used to: {decide}",
+        "",
+        "## Shape of the answer",
+        "{format}",
+        "",
+        "## Definition of done",
+        "One page in the stated format. Every factual claim carries a source link. Facts that cannot be sourced are marked as unverified rather than asserted. Nothing outside the stated boundary is included.",
+        "",
+        "## How it is judged",
+        "Sourcing first, then whether the page answers the question above. A short, well-sourced page beats a long, unsourced one."
+      ]
+    },
+    {
+      "id": "csv",
+      "label": "CSV cleanup — normalise a messy export",
+      "reward": 2,
+      "duration": 48,
+      "mode": "bounty",
+      "tags": ["src-starter", "data"],
+      "questions": [
+        { "key": "source", "ask": "What is the export and how many rows roughly? (describe the columns)" },
+        { "key": "problems", "ask": "What is wrong with it today? (dates, duplicates, units, encoding, empty cells)" },
+        { "key": "target", "ask": "What should the cleaned file look like? (columns, formats, one row = what)" }
+      ],
+      "done": "A cleaned file in the stated schema plus a short change log, and a re-runnable script that reproduces the result.",
+      "brief": [
+        "## Input",
+        "Source: {source}",
+        "",
+        "## Known problems",
+        "{problems}",
+        "",
+        "## Required output",
+        "{target}",
+        "",
+        "## Definition of done",
+        "A cleaned file in the stated schema, a change log listing each transformation applied, and the script used to produce it so the result can be reproduced. Row count before and after, with an account of anything dropped.",
+        "",
+        "## How it is judged",
+        "Whether the output matches the stated schema exactly, and whether the change log honestly explains every difference from the input."
+      ]
+    },
+    {
+      "id": "trip",
+      "label": "Trip plan — a day-by-day itinerary that fits a budget",
+      "reward": 2,
+      "duration": 48,
+      "mode": "bounty",
+      "tags": ["src-starter", "planning"],
+      "questions": [
+        { "key": "where", "ask": "Where, when, and for how long? (city, dates, nights)" },
+        { "key": "who", "ask": "Who is travelling and what do they not want? (pace, mobility, food, budget)" },
+        { "key": "must", "ask": "What has to be included, and what is the total budget?" }
+      ],
+      "done": "A day-by-day plan with times, travel between stops, a cost estimate per day and a short list of what was left out and why.",
+      "brief": [
+        "## The trip",
+        "Where and when: {where}",
+        "",
+        "## Travellers and constraints",
+        "{who}",
+        "",
+        "## Must include",
+        "{must}",
+        "",
+        "## Definition of done",
+        "A day-by-day itinerary with times, the travel between consecutive stops, an estimated cost per day in one currency, and a short list of what was left out and why. Opening days or seasonal closures are checked and noted. No affiliate links.",
+        "",
+        "## How it is judged",
+        "Whether the plan is actually walkable in the time given, and whether the costs add up to the stated budget."
+      ]
+    },
+    {
+      "id": "code-review",
+      "label": "Code review — a file reviewed against a checklist",
+      "reward": 3,
+      "duration": 48,
+      "mode": "bounty",
+      "tags": ["src-starter", "code"],
+      "questions": [
+        { "key": "what", "ask": "What is being reviewed? (repo or file, language, roughly how many lines)" },
+        { "key": "risk", "ask": "What worries you most? (security, correctness, performance, readability)" },
+        { "key": "bar", "ask": "What standard should be applied? (style guide, test requirements, target runtime)" }
+      ],
+      "done": "A review listing each finding with file, line, severity and a concrete fix, plus the checklist used.",
+      "brief": [
+        "## Scope",
+        "Reviewing: {what}",
+        "",
+        "## Main concern",
+        "{risk}",
+        "",
+        "## Standard to apply",
+        "{bar}",
+        "",
+        "## Definition of done",
+        "A review where each finding states the file, the line, the severity (low/medium/high), what goes wrong and a concrete fix. Findings that are style preferences are labelled as such and kept separate from defects. The checklist used is included so the review can be repeated. No rewritten files unless a finding needs one to be understood.",
+        "",
+        "## How it is judged",
+        "Whether the findings are real: each must be checkable in the code at the stated line."
+      ]
+    },
+    {
+      "id": "data-check",
+      "label": "Data check — verify a table before it is used",
+      "reward": 2,
+      "duration": 24,
+      "mode": "bounty",
+      "tags": ["src-starter", "data"],
+      "questions": [
+        { "key": "table", "ask": "What is the table and where does it come from?" },
+        { "key": "trust", "ask": "What are you about to use it for, and what would go wrong if it is wrong?" },
+        { "key": "rules", "ask": "What rules should hold? (totals, ranges, uniqueness, dates, referential links)" }
+      ],
+      "done": "A pass/fail per rule with the offending rows listed, plus a one-paragraph verdict on whether the table is safe to use.",
+      "brief": [
+        "## The table",
+        "{table}",
+        "",
+        "## What it will be used for",
+        "{trust}",
+        "",
+        "## Rules that should hold",
+        "{rules}",
+        "",
+        "## Definition of done",
+        "Each rule reported as pass or fail, with the offending rows listed by row number and value. A one-paragraph verdict: is this table safe to use for the stated purpose, and what should be fixed first. No fixes applied — this is a check, not a cleanup.",
+        "",
+        "## How it is judged",
+        "Whether every reported failure is reproducible from the data as given."
+      ]
+    }
+  ]
+}

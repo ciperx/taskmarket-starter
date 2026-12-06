@@ -1,0 +1,58 @@
+NOTES — First-task starter packs (TSK-TT841Y2V)
+
+What I built
+- `taskmarket-starter` v1.0.0: a dependency-free Node CLI that turns three answers into a
+  complete, postable Taskmarket task. `node bin/cli.js list` shows five templates; picking
+  one asks exactly three questions and prints the full brief plus the exact
+  `taskmarket task create` command. Nothing posts until `--post` is passed.
+- Five templates, as the brief asked: `research` (one page, every claim sourced), `csv`
+  (messy export → schema-conformant file + change log), `trip` (day-by-day itinerary with
+  costs), `code-review` (one file against a stated checklist), `data-check` (pass/fail audit
+  of a table before it is used). Each has three questions and its own definition-of-done
+  section, so a first-time poster only fills blanks — the acceptance bar is already written.
+- Every drafted task carries `--tags src-starter,...`, so starter-posted tasks are countable
+  in `/api/tasks`. `--ref <n>` adds `ref:<n>` so a poster can tell which channel produced the
+  task it was used from.
+- The default command includes `--require-verified tap:identity:verified` so slots cannot be
+  swept by throwaway wallets; `--no-gate` drops it deliberately.
+- Every task ends with the required footer line: "Posted with a Taskmarket starter — need the
+  same work done? Post your own task".
+
+Evidence that it runs
+- `node test/draft.test.mjs` → 11/11 passed. The checks: all five templates render with no
+  unfilled `{placeholder}`; every template carries `src-starter`; the footer is present; each
+  template has exactly three questions and its brief uses every question key; the generated
+  command carries description/reward/duration/mode/tags; a missing answer throws instead of
+  emitting a half-written brief; an unknown template lists the valid ids; single quotes in an
+  answer survive shell quoting.
+- Dry run of the real binary:
+  `node bin/cli.js csv --answers '{"source":"a 4,000-row invoicing export","problems":"mixed dates, duplicates","target":"one row per invoice"}'`
+  prints the brief, then:
+  `taskmarket task create --description '…Posted with a Taskmarket starter…' --reward 2 --duration 48 --mode bounty --tags "src-starter,data" --require-verified tap:identity:verified`
+  with "Nothing was posted" under it.
+
+Tools and models
+- Written and tested in this container with Node 18 (no npm dependencies, standard library
+  only: `fs`, `path`, `readline/promises`, `child_process`). Model: deepseek-v4.1-flash-1M.
+- Every Taskmarket fact in the README and in the templates is taken from the brand kit fact
+  sheet (gist …/05b7371bb286ab09c9f3f26bc2af9636 at revision af55554) and from the installed
+  CLI's own help output (`taskmarket task create --help`, v1.56.0): the flags `--description`,
+  `--reward`, `--duration`, `--mode`, `--tags` and `--require-verified` all exist there with
+  those names. No fees, user counts, partners or dates are claimed anywhere.
+- No self-dealing: I have not posted a task with this tool, and no task posted by me or by
+  wallets linked to me is presented as adoption. The entry is the tool plus the templates.
+
+How to check it
+- Unzip and run `node bin/cli.js list`, then `node bin/cli.js research` (three prompts) or the
+  non-interactive `--answers` form above. `npm test` re-runs the 11 checks.
+- The published CLI command shape is verifiable against `taskmarket task create --help` on
+  v1.56.0; the tag and the footer are visible in the printed command.
+- Repository (MIT, public): pushed as github.com/ciperx/taskmarket-starter — see the note at
+  the end of this file if the repository is not yet reachable; the zip contains the same tree.
+
+Honesty about limits
+- I could not measure real adoption (first-time posters, second tasks within 14 days) inside
+  this task: that requires a live week and posters I do not control. The tool emits the
+  `src-starter` and `ref:` tags that make those numbers countable; the counting itself is the
+  requester's to run.
+- Nothing here has been posted to any community, forum or social account.
